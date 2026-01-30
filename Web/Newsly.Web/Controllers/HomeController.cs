@@ -1,30 +1,39 @@
 ﻿namespace Newsly.Web.Controllers
 {
     using System.Diagnostics;
-    using System.Linq;
 
     using Microsoft.AspNetCore.Mvc;
-    using Newsly.Data;
+    using Newsly.Services.Data;
     using Newsly.Web.ViewModels;
     using Newsly.Web.ViewModels.Home;
 
     public class HomeController : BaseController
     {
-        private readonly ApplicationDbContext db;
+        private readonly ICategoriesService categoriesService;
+        private readonly IArticlesService articlesService;
+        private readonly ITagsService tagsService;
+        private readonly IImagesService imagesService;
 
-        public HomeController(ApplicationDbContext db)
+        public HomeController(
+            ICategoriesService categoriesService,
+            IArticlesService articlesService,
+            ITagsService tagsService,
+            IImagesService imagesService)
         {
-            this.db = db;
+            this.categoriesService = categoriesService;
+            this.articlesService = articlesService;
+            this.tagsService = tagsService;
+            this.imagesService = imagesService;
         }
 
         public IActionResult Index()
         {
             var viewModel = new IndexViewModel
             {
-                CategoriesCount = this.db.Categories.Count(),
-                ArticlesCount = this.db.Articles.Count(),
-                TagsCount = this.db.Tags.Count(),
-                ImagesCount = this.db.Images.Count(),
+                CategoriesCount = this.categoriesService.GetCount(),
+                ArticlesCount = this.articlesService.GetCount(),
+                TagsCount = this.tagsService.GetCount(),
+                ImagesCount = this.imagesService.GetCount(),
             };
 
             return this.View(viewModel);

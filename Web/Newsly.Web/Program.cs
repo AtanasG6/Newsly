@@ -75,6 +75,10 @@
             // Application services
             services.AddTransient<IEmailSender, NullMessageSender>();
             services.AddTransient<ISettingsService, SettingsService>();
+            services.AddTransient<ICategoriesService, CategoriesService>();
+            services.AddTransient<IArticlesService, ArticlesService>();
+            services.AddTransient<ITagsService, TagsService>();
+            services.AddTransient<IImagesService, ImagesService>();
         }
 
         private static void Configure(WebApplication app)
