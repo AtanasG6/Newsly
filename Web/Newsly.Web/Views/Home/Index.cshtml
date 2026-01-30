@@ -1,9 +1,45 @@
 ﻿@using Newsly.Common
+@model Newsly.Web.ViewModels.Home.IndexViewModel
 @{
     this.ViewData["Title"] = "Home Page";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome to @GlobalConstants.SystemName!</h1>
-    <p>Learn about <a href="https://docs.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="text-center mb-4">
+    <h1 class="display-4">@GlobalConstants.SystemName</h1>
+    <p class="lead">Новинарски портал</p>
+</div>
+
+<div class="row">
+    <div class="col-md-3 mb-4">
+        <div class="card text-white bg-primary h-100">
+            <div class="card-body text-center">
+                <h2 class="card-title display-4">@Model.CategoriesCount</h2>
+                <p class="card-text">Категории</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="card text-white bg-success h-100">
+            <div class="card-body text-center">
+                <h2 class="card-title display-4">@Model.ArticlesCount</h2>
+                <p class="card-text">Статии</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="card text-white bg-info h-100">
+            <div class="card-body text-center">
+                <h2 class="card-title display-4">@Model.TagsCount</h2>
+                <p class="card-text">Тагове</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="card text-white bg-warning h-100">
+            <div class="card-body text-center">
+                <h2 class="card-title display-4">@Model.ImagesCount</h2>
+                <p class="card-text">Изображения</p>
+            </div>
+        </div>
+    </div>
 </div>
