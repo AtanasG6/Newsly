@@ -1,5 +1,6 @@
 namespace Newsly.Services.Data
 {
+    using System.Collections.Generic;
     using System.Linq;
 
     using Newsly.Data.Common.Repositories;
@@ -17,6 +18,13 @@ namespace Newsly.Services.Data
         public int GetCount()
         {
             return this.categoriesRepository.AllAsNoTracking().Count();
+        }
+
+        public IEnumerable<KeyValuePair<string, string>> GetAllAsKeyValuePairs()
+        {
+            return this.categoriesRepository.AllAsNoTracking()
+                .Select(c => new KeyValuePair<string, string>(c.Id.ToString(), c.Name))
+                .ToList();
         }
     }
 }
